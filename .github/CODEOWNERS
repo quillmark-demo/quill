@@ -1,0 +1,3 @@
+* @quillmark-demo/payments
+/ledger/ @quillmark-demo/ledger
+/infra/ @quillmark-demo/platform
