@@ -1,0 +1,14 @@
+name: ci
+on:
+  pull_request:
+  push:
+    branches: [main]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Simulated tests
+        run: |
+          n=$(grep -rhoE 'SLEEP=[0-9]+' . --include='*.txt' --include='*.md' | head -1 | cut -d= -f2); sleep ${n:-5}
+          if grep -rq 'FAIL_CI' --include='*.txt' --include='*.md' .; then echo "tests failed"; exit 1; fi
